@@ -124,7 +124,7 @@ function canvasToPdfBlob(canvas) {
   return new Blob(chunks, { type: 'application/pdf' });
 }
 
-export async function downloadCard(format, firstName) {
+export async function downloadCard(format, employeeName) {
   const card = document.getElementById('ecard');
   if (!card) throw new Error('Card preview not found');
   await document.fonts?.ready;
@@ -134,21 +134,18 @@ export async function downloadCard(format, firstName) {
   // without changing any card element before export.
   const { toPng } = await import('html-to-image');
   const png = await toPng(card, { pixelRatio: 3, cacheBust: false });
-  const name =
-    firstName
-      .trim()
-      .replace(/[^a-z0-9]+/gi, '-')
-      .replace(/^-|-$/g, '') || 'gti-card';
+  const name = employeeName
+    .replace(/[<>:"/\\|?*\u0000-\u001f]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const basename = name ? `WELCOME CARD_${name}` : 'WELCOME CARD';
   if (format === 'png')
-    return downloadBlob(
-      dataUrlToBlob(png, 'image/png'),
-      `GTI-e-card-${name}.png`,
-    );
+    return downloadBlob(dataUrlToBlob(png, 'image/png'), `${basename}.png`);
   const canvas = await dataUrlToCanvas(png);
   if (format === 'pdf')
-    return downloadBlob(canvasToPdfBlob(canvas), `GTI-e-card-${name}.pdf`);
+    return downloadBlob(canvasToPdfBlob(canvas), `${basename}.pdf`);
   return downloadBlob(
     await canvasToBlob(canvas, 'image/jpeg', 0.96),
-    `GTI-e-card-${name}.jpg`,
+    `${basename}.jpg`,
   );
 }
