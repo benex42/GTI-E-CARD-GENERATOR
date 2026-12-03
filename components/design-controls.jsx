@@ -35,6 +35,14 @@ export default function DesignControls() {
     saveHistory,
     undoDesign,
   } = useCard();
+  const alignPhoto = (position) => {
+    setPhotoPosition(position);
+    setPhotoCropOffset({ x: 0, y: 0 });
+  };
+  const fitPhoto = () => {
+    setPhotoZoom(100);
+    alignPhoto('center');
+  };
   return (
     <aside className="editor">
       <div className="editor-title">
@@ -171,18 +179,22 @@ export default function DesignControls() {
             type="file"
             accept="image/*"
             onChange={(event) => {
-              if (event.target.files?.[0]) {
+              const input = event.currentTarget;
+              const file = input.files?.[0];
+              fileToDataUrl(file, (dataUrl) => {
+                if (input.files?.[0] !== file) return;
+                input.value = '';
                 saveHistory();
-                setPhotoCropOffset({ x: 0, y: 0 });
-                fileToDataUrl(event.target.files[0], setPhoto);
-              }
+                fitPhoto();
+                setPhoto(dataUrl);
+              });
             }}
           />
         </label>
         {photo && (
           <div className="photo-tools">
             <p className="photo-drag-hint">
-              Drag the picture inside its card to adjust the crop.
+              Drag the photo in the preview to position it.
             </p>
             <label className="range-label photo-size-control">
               Card size{' '}
@@ -197,7 +209,7 @@ export default function DesignControls() {
               <output>{photoSize}%</output>
             </label>
             <label className="range-label">
-              Crop zoom{' '}
+              Photo zoom{' '}
               <input
                 type="range"
                 min="100"
@@ -209,13 +221,13 @@ export default function DesignControls() {
               <output>{photoZoom}%</output>
             </label>
             <div className="tool-row">
-              <span>Crop anchor</span>
+              <span>Photo alignment</span>
               <div className="pill-controls">
                 <button
                   className={`position-button ${photoPosition === 'center' ? 'selected' : ''}`}
                   onClick={() => {
                     saveHistory();
-                    setPhotoPosition('center');
+                    alignPhoto('center');
                   }}
                   type="button"
                 >
@@ -225,7 +237,7 @@ export default function DesignControls() {
                   className={`position-button ${photoPosition === 'top' ? 'selected' : ''}`}
                   onClick={() => {
                     saveHistory();
-                    setPhotoPosition('top');
+                    alignPhoto('top');
                   }}
                   type="button"
                 >
@@ -238,10 +250,10 @@ export default function DesignControls() {
               type="button"
               onClick={() => {
                 saveHistory();
-                setPhotoCropOffset({ x: 0, y: 0 });
+                fitPhoto();
               }}
             >
-              Reset crop position
+              Fit whole photo
             </button>
             <button
               className="text-action danger"

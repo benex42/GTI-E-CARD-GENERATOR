@@ -29,7 +29,7 @@ export function CardProvider({ children }) {
   const [photo, setPhoto] = useState(null);
   const [subsidiaryLogo, setSubsidiaryLogo] = useState(null);
   const [photoSize, setPhotoSize] = useState(47);
-  const [photoZoom, setPhotoZoom] = useState(110);
+  const [photoZoom, setPhotoZoom] = useState(100);
   const [photoPosition, setPhotoPosition] = useState('center');
   const [photoCropOffset, setPhotoCropOffset] = useState({ x: 0, y: 0 });
   const [history, setHistory] = useState([]);

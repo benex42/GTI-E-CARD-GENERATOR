@@ -1537,17 +1537,19 @@
 }
 
 .template-card .photo-image-wrap img {
-  position: relative;
-  inset: auto;
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  pointer-events: none;
   transform-origin: center;
 }
 
 .template-card .position-top .photo-image-wrap img {
   object-position: center top;
+  transform-origin: center top;
 }
 
 .template-card .profile-card-details {

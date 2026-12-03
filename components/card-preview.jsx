@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import defaultLogo from '../assets/gti-holding-logo.png';
 import blackWaveLines from '../assets/wave-lines-black.png';
 import yellowWaveLines from '../assets/wave-lines-yellow.png';
@@ -39,6 +39,7 @@ export default function CardPreview() {
     photoSize,
     photoZoom,
     photoPosition,
+    setPhotoPosition,
     photoCropOffset,
     setPhotoCropOffset,
     saveHistory,
@@ -139,35 +140,57 @@ export default function CardPreview() {
     : theme === 'dark'
       ? blackWaveLines.src
       : yellowWaveLines.src;
-  const dotTexture = createDotTexture(
-    brandDotColours[selectedSubsidiary?.id] || roleColour,
-  );
+  const dotColour = brandDotColours[selectedSubsidiary?.id] || roleColour;
+  const dotTexture = useMemo(() => createDotTexture(dotColour), [dotColour]);
   const handlePhotoPointerDown = (event) => {
-    if (event.button !== 0) return;
+    if (event.button !== 0 || !event.isPrimary || dragRef.current) return;
     const frame = event.currentTarget.getBoundingClientRect();
-    saveHistory();
+    const image = event.currentTarget.querySelector('img');
+    if (!image.naturalWidth || !frame.width || !frame.height) return;
+    let startOffsetY = photoCropOffset.y;
+    if (photoPosition === 'top') {
+      // Convert the top-aligned image to a center offset so the first move is continuous.
+      const fit = Math.min(
+        frame.width / image.naturalWidth,
+        frame.height / image.naturalHeight,
+      );
+      const height = image.naturalHeight * fit * (photoZoom / 100);
+      startOffsetY = ((height - frame.height) / frame.height) * 50;
+    }
     dragRef.current = {
+      pointerId: event.pointerId,
       startX: event.clientX,
       startY: event.clientY,
-      offset: photoCropOffset,
+      offsetX: photoCropOffset.x,
+      offsetY: startOffsetY,
       frame,
+      moved: false,
     };
     event.currentTarget.setPointerCapture(event.pointerId);
     setIsDraggingPhoto(true);
   };
   const handlePhotoPointerMove = (event) => {
     const drag = dragRef.current;
-    if (!drag) return;
+    if (drag?.pointerId !== event.pointerId) return;
     const deltaX = event.clientX - drag.startX;
     const deltaY = event.clientY - drag.startY;
-    const maxX = (drag.frame.width * (photoZoom / 100 - 1)) / 2;
-    const maxY = (drag.frame.height * (photoZoom / 100 - 1)) / 2;
+    if (!drag.moved) {
+      if (!deltaX && !deltaY) return;
+      saveHistory();
+      setPhotoPosition('manual');
+      drag.moved = true;
+    }
+    // Offsets are percentages of the frame, so placement carries over to export.
+    // Keep the center of the photo within reach even at the edges of the frame.
+    const x = drag.offsetX + (100 * deltaX) / drag.frame.width;
+    const y = drag.offsetY + (100 * deltaY) / drag.frame.height;
     setPhotoCropOffset({
-      x: Math.round(Math.min(maxX, Math.max(-maxX, drag.offset.x + deltaX))),
-      y: Math.round(Math.min(maxY, Math.max(-maxY, drag.offset.y + deltaY))),
+      x: Math.max(-50, Math.min(50, x)),
+      y: Math.max(-50, Math.min(50, y)),
     });
   };
-  const handlePhotoPointerEnd = () => {
+  const handlePhotoPointerEnd = (event) => {
+    if (dragRef.current?.pointerId !== event.pointerId) return;
     dragRef.current = null;
     setIsDraggingPhoto(false);
   };
@@ -262,12 +285,14 @@ export default function CardPreview() {
             onPointerMove={handlePhotoPointerMove}
             onPointerUp={handlePhotoPointerEnd}
             onPointerCancel={handlePhotoPointerEnd}
+            onLostPointerCapture={handlePhotoPointerEnd}
           >
             <img
               src={photo}
               alt="Recipient"
+              draggable={false}
               style={{
-                transform: `translate(${photoCropOffset.x}px, ${photoCropOffset.y}px) scale(${photoZoom / 100})`,
+                transform: `translate(${photoCropOffset.x}%, ${photoCropOffset.y}%) scale(${photoZoom / 100})`,
               }}
             />
           </div>
