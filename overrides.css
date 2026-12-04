@@ -759,20 +759,22 @@
   --profile-card-muted: #79c9f5;
 }
 
-.template-card.brand-katon.theme-light {
+.template-card.brand-katon.theme-light,
+.template-card.brand-katon-360.theme-light {
   --card-bg: #edfaff;
   --card-fg: #062761;
   --card-muted: #3d6680;
-  --accent: #00afe5;
+  --accent: var(--role-color);
   --profile-card-bg: #062761;
   --profile-card-fg: #fff;
   --profile-card-muted: #62cef0;
   border-color: #c4e9f5;
 }
 
-.template-card.brand-katon.theme-dark {
+.template-card.brand-katon.theme-dark,
+.template-card.brand-katon-360.theme-dark {
   --card-muted: #bbdbe8;
-  --accent: #00afe5;
+  --accent: var(--role-color);
   --profile-card-bg: #062761;
   --profile-card-fg: #fff;
   --profile-card-muted: #62cef0;
@@ -947,6 +949,14 @@
 }
 
 /* GT Invest combines its navy financial mark with a warm bronze. */
+.template-card.brand-pass-ride.theme-light,
+.template-card.brand-pass-ride.theme-dark {
+  --card-bg: #000;
+  --card-fg: #fff;
+  --card-muted: #ccc;
+  border-color: var(--card-bg);
+}
+
 .template-card.brand-gt-invest.theme-light {
   --role-color: #bd7d34;
   --card-bg: #f8f5ed;
@@ -1189,6 +1199,7 @@
 
 .template-card.brand-ka-technologies .subsidiary-logo-wrap img,
 .template-card.brand-katon .subsidiary-logo-wrap img,
+.template-card.brand-katon-360.theme-light .subsidiary-logo-wrap img,
 .template-card.brand-ais .subsidiary-logo-wrap img,
 .template-card.brand-gti-healthcare .subsidiary-logo-wrap img,
 .template-card.brand-job-connectz .subsidiary-logo-wrap img,
@@ -1198,6 +1209,13 @@
 }
 
 .template-card.brand-gti-properties .subsidiary-logo-wrap img {
+  filter: none;
+}
+
+/* Give the transparent logo's black lettering a readable background. */
+.template-card.brand-subsidiary.brand-pass-ride .subsidiary-logo-wrap img {
+  background: #fff;
+  padding: 5px 9px;
   filter: none;
 }
 

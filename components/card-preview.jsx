@@ -69,12 +69,14 @@ export default function CardPreview() {
   const brandPrimaryColours = {
     'ka-technologies': '#208ed1',
     katon: '#00afe5',
+    'katon-360': '#009ade',
     'gti-healthcare': '#2da9dc',
     'gti-properties': '#ffa126',
     gnrl: '#1f4d28',
     'gti-switch': '#efb640',
     passmall: '#ff8500',
     pass: '#ffc329',
+    'pass-ride': '#ef5222',
     'gt-invest': '#bd7d34',
     'gti-telecom': '#4b0b78',
     'gti-bank': '#d5231d',
@@ -89,6 +91,7 @@ export default function CardPreview() {
   const brandDotColours = {
     'ka-technologies': '#062e65',
     katon: '#062761',
+    'katon-360': '#111d5e',
     'gti-healthcare': '#073259',
     'gti-properties': theme === 'dark' ? '#fff1d8' : '#b95c08',
     gnrl: theme === 'dark' ? '#cfe2cc' : '#dd5b22',
@@ -117,12 +120,14 @@ export default function CardPreview() {
   // Preserve multi-colour marks in exported flyers instead of flattening them
   // to a single theme colour.
   const preserveOriginalLogo = [
+    'katon-360',
     'gcpcl',
     'gti-properties',
     'gnrl',
     'gti-switch',
     'passmall',
     'pass',
+    'pass-ride',
     'gt-invest',
     'gti-telecom',
     'gti-bank',
