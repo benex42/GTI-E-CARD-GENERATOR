@@ -1034,6 +1034,48 @@
   box-shadow: 0 24px 43px #71130f3b;
 }
 
+.template-card.brand-rlg.theme-light {
+  --card-bg: #fffbf1;
+  --card-fg: #001846;
+  --card-muted: #46546d;
+  --accent: #89600a;
+  --profile-card-bg: #001846;
+  --profile-card-fg: #fff;
+  --profile-card-muted: #ffc52f;
+  border-color: #e8d8ad;
+}
+
+.template-card.brand-rlg.theme-dark {
+  --card-bg: #001846;
+  --card-fg: #fff;
+  --card-muted: #d8e3f3;
+  --accent: #ffc52f;
+  --profile-card-bg: #ffc52f;
+  --profile-card-fg: #001846;
+  --profile-card-muted: #343e51;
+}
+
+.template-card.brand-gti-insurance.theme-light {
+  --card-bg: #f3ebda;
+  --card-fg: #471822;
+  --card-muted: #765059;
+  --accent: #6e1d2d;
+  --profile-card-bg: #6e1d2d;
+  --profile-card-fg: #fff;
+  --profile-card-muted: #f3ebda;
+  border-color: #ddc9bd;
+}
+
+.template-card.brand-gti-insurance.theme-dark {
+  --card-bg: #6e1d2d;
+  --card-fg: #fffaf3;
+  --card-muted: #ead6d4;
+  --accent: #f3ebda;
+  --profile-card-bg: #f3ebda;
+  --profile-card-fg: #6e1d2d;
+  --profile-card-muted: #765059;
+}
+
 /* GTI Foundation draws from the optimistic gold in its community symbol. */
 .template-card.brand-gti-foundation.theme-light {
   --role-color: #dea00d;
@@ -1221,6 +1263,22 @@
 
 .template-card.brand-gnrl .subsidiary-logo-wrap img {
   filter: none;
+}
+
+.template-card.brand-rlg .subsidiary-logo-wrap {
+  top: 3%;
+  height: 15%;
+}
+
+.template-card.brand-subsidiary.brand-rlg .subsidiary-logo-wrap img,
+.template-card.brand-subsidiary.brand-gti-insurance .subsidiary-logo-wrap img {
+  filter: none;
+}
+
+.template-card.brand-gti-insurance.theme-dark .subsidiary-logo-wrap img {
+  background: #f3ebda;
+  padding: 5px 8px;
+  border-radius: 4px;
 }
 
 .template-card.brand-gti-switch .subsidiary-logo-wrap img,

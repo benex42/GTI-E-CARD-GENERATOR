@@ -80,6 +80,8 @@ export default function CardPreview() {
     'gt-invest': '#bd7d34',
     'gti-telecom': '#4b0b78',
     'gti-bank': '#d5231d',
+    'gti-insurance': theme === 'dark' ? '#f3ebda' : '#6e1d2d',
+    rlg: theme === 'dark' ? '#ffc52f' : '#001846',
     'gti-foundation': '#dea00d',
     'sao-pay': '#e4aa34',
     ais: '#ff6300',
@@ -101,6 +103,7 @@ export default function CardPreview() {
     'gt-invest': theme === 'dark' ? '#e7bf94' : '#07375a',
     'gti-telecom': theme === 'dark' ? '#f4b4d9' : '#e6007e',
     'gti-bank': theme === 'dark' ? '#ffd0cc' : '#ad1b16',
+    'gti-insurance': theme === 'dark' ? '#d6abb2' : '#6e1d2d',
     'gti-foundation': theme === 'dark' ? '#ffe5a3' : '#b27200',
     'sao-pay': theme === 'dark' ? '#e4aa34' : '#171717',
     ais: '#1b1b1b',
@@ -131,6 +134,8 @@ export default function CardPreview() {
     'gt-invest',
     'gti-telecom',
     'gti-bank',
+    'gti-insurance',
+    'rlg',
     'gti-foundation',
     'sao-pay',
   ].includes(selectedSubsidiary?.id);
@@ -140,8 +145,16 @@ export default function CardPreview() {
       : preserveOriginalLogo
         ? undefined
         : roleColour;
+  const brandWaveForeground = {
+    rlg: theme === 'dark' ? '#ffffff' : '#ffc52f',
+    'gti-insurance': theme === 'dark' ? '#d6abb2' : '#be9198',
+  };
   const waveLines = isSubsidiaryFlyer
-    ? createBrandWaveLines(roleColour, theme === 'dark' ? '#ffffff' : '#171717')
+    ? createBrandWaveLines(
+        roleColour,
+        brandWaveForeground[selectedSubsidiary.id] ||
+          (theme === 'dark' ? '#ffffff' : '#171717'),
+      )
     : theme === 'dark'
       ? blackWaveLines.src
       : yellowWaveLines.src;
